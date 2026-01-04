@@ -2902,6 +2902,37 @@
 		<</for>>
 		<<washRecordedSperm "vagina" "pc">>
 		<<washRecordedSperm "anus" "pc">>
+	/* <<silently>> */
+		<<set _vaginaSpermRemaining to false>>
+		<<set _anusSpermRemaining to false>>
+		<<if $sexStats.vagina and $sexStats.vagina.sperm>>
+			Trying to wash your pussy thoroughly, as potent, lewd fluids drip from it...
+			<<for _i to 0; _i lt $sexStats.vagina.sperm.length; _i++>>
+				<<if $sexStats.vagina.sperm[_i].tag and $sexStats.vagina.sperm[_i].tag.includes("canWash")>>
+					Drip.
+					<<set _vaginaSpermRemaining to true>>
+					/* <<break>> */
+				<</if>>
+			<</for>>
+		<</if>>
+		<<if $sexStats.anus and $sexStats.anus.sperm>>
+			Attempting to wash your ass meticulously, as nasty spunk flows from it...
+			<<for _i to 0; _i lt $sexStats.anus.sperm.length; _i++>>
+				<<if $sexStats.anus.sperm[_i].tag and $sexStats.anus.sperm[_i].tag.includes("canWash")>>
+					Drip.
+					<<set _anusSpermRemaining to true>>
+					/* <<break>> */
+				<</if>>
+			<</for>>
+		<</if>>
+	/* <</silently>> */
+	<<if _vaginaSpermRemaining and playerChastity("vagina")>>
+	<span class="red">Some potent spunk got deep behind your $worn.genitals.name - it's almost impossible to get out. You still feel dirty as it lingers on the entrance to your vagina.</span>
+	<</if>>
+	<<if _anusSpermRemaining and playerChastity("anus")>>
+	<span class="red">Thick jizz got deep behind your $worn.genitals.name - it's almost impossible to get out. You still feel dirty as it sticks to your sphincter.</span>
+	<</if>>
+
 	<</if>>
 
 	<<if _waterDoesNotAttractAttention>>
@@ -2933,6 +2964,36 @@
 <<widget "wash">>
 	<<washRecordedSperm "vagina" "pc">>
 	<<washRecordedSperm "anus" "pc">>
+	/* <<silently>> */
+		<<set _vaginaSpermRemaining to false>>
+		<<set _anusSpermRemaining to false>>
+		<<if $sexStats.vagina and $sexStats.vagina.sperm>>
+			Trying to wash your pussy thoroughly, as lewd fluids drip from it...
+			<<for _i to 0; _i lt $sexStats.vagina.sperm.length; _i++>>
+				<<if $sexStats.vagina.sperm[_i].tag and $sexStats.vagina.sperm[_i].tag.includes("canWash")>>
+					Drip.
+					<<set _vaginaSpermRemaining to true>>
+					/* <<break>> */
+				<</if>>
+			<</for>>
+		<</if>>
+		<<if $sexStats.anus and $sexStats.anus.sperm>>
+			Attempting to wash your ass meticulously, as dirty, thick spunk dribbles from it...
+			<<for _i to 0; _i lt $sexStats.anus.sperm.length; _i++>>
+				<<if $sexStats.anus.sperm[_i].tag and $sexStats.anus.sperm[_i].tag.includes("canWash")>>
+					Drip.
+					<<set _anusSpermRemaining to true>>
+					/* <<break>> */
+				<</if>>
+			<</for>>
+		<</if>>
+	/* <</silently>> */
+	<<if _vaginaSpermRemaining and playerChastity("vagina")>>
+	<span class="red">Some potent spunk got deep behind your $worn.genitals.name - it's almost impossible to get out. You still feel dirty as it lingers on the entrance to your vagina.</span>
+	<</if>>
+	<<if _anusSpermRemaining and playerChastity("anus")>>
+	<span class="red">Thick jizz got deep behind your $worn.genitals.name - it's almost impossible to get out. You still feel dirty as it sticks to your sphincter.</span>
+	<</if>>
 	<<bodyliquid "clear">>
 	<<if $parasite.right_thigh.name is "maggot">>
 		<<removeparasite right_thigh>>
