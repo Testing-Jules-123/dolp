@@ -5583,6 +5583,118 @@ You peer through the mansion gates. Seeing no one around, you step outside, and 
 <</if>>
 <br>
 
+
+:: Mansion Bedroom Masturbate
+<<set $location to "avery_mansion">>
+<<set $bus to "avery_bedroom">>
+<<set $avery_passage to $passage>>
+<<set $outside to 0>>
+<<effects>><<getTarget true>>
+<<set _enableSexToys to true>>
+
+<<if $avery_mansion is undefined or $avery_mansion is 0>>
+	<<avery_mansion_init>>
+<</if>>
+
+/* Avery home check (schedule) */
+<<set _sched to ($avery_mansion.schedule || "away")>>
+<<set _awayStates to ["away","work","date","return"]>>
+<<set _averyHome to (!_awayStates.includes(_sched))>>
+
+<<if $masturbationstart is 1>>
+	<<set $masturbationstart to 0>>
+	<<if $masturbationstat is undefined or isNaN($masturbationstat)>>
+		<<set $masturbationstat to 0>>
+	<</if>>
+	<<set $masturbationstat += 1>>
+	<<masturbationstart>>
+
+	You sink into the plush mattress, its velvet softness swallowing you whole, every contour designed to cradle and indulge; you feel giddy as your hands roam all over your body.
+	<br><br>
+
+	/* Start a simple timer only if Avery is home */
+	<<if _averyHome>>
+		<<set $timerMax to (_sched is "sleep" ? 60 : 40)>>
+		<<set $timer to $timerMax>>
+	<<else>>
+		<<unset $timer>>
+		<<unset $timerMax>>
+	<</if>>
+<</if>>
+
+/* If Avery is home and timer hit 0, caught */
+<<if _averyHome and $timer lte 0>>
+	<<goto "Mansion Bedroom Masturbate Caught">>
+<</if>>
+
+/* Text + Caution UI */
+<<if !_averyHome>>
+	You have the bedroom to yourself.
+	<br><br>
+<<else>>
+	<<set _max to ($timerMax || 40)>>
+	<<set _t to ($timer || _max)>>
+	<<set _caution to Math.round(100 - ((_t / _max) * 100))>>
+	<<set _caution to Math.min(100, Math.max(0, _caution))>>
+	You try to keep quiet, as Avery is somewhere in the mansion.
+	<br><br>
+	Caution: <<print _caution>>%
+	<div class="meter">
+		<<print '<div class="redbar" style="width:' + _caution + '%"></div>'>>
+	</div>
+	<br><br>
+<</if>>
+
+<<masturbationeffects>>
+<<masturbationactions>>
+
+<<if _averyHome>>
+	<<masturbationControls "timer">>
+<<else>>
+	<<masturbationControls>>
+<</if>>
+
+:: Mansion Bedroom Masturbate Finish
+<<set $location to "avery_mansion">><<set $bus to "avery_bedroom">><<set $avery_passage to $passage>><<set $outside to 0>>
+<<effects>>
+<<endmasturbation>>
+<<endcombat>>
+<<clotheson>>
+<<avery_mansion>>
+<<if $avery_mansion is undefined or $avery_mansion is 0>>
+	<<avery_mansion_init>>
+<</if>>
+<<if $avery_mansion.masturbate is undefined>>
+	<<set $avery_mansion.masturbate to {}>>
+<</if>>
+<<set _t to ($avery_mansion.masturbate.timer || 0)>>
+
+/* If player hit Stop, just exit */
+<<if $finish is 1>>
+	You stop and force yourself to breathe normally.
+	<br><br>
+	<<unset $finish>>
+	<<set $avery_mansion.masturbate.active to false>>
+	<<set $avery_mansion.masturbate.timer to 0>>
+	<<unset $avery_mansion.masturbate.finish>>
+	<<link [[Back to bed|Mansion Bedroom]]>><</link>>
+	<br>
+
+/* If time ran out AND Avery is home, caught */
+<<elseif _t lte 0 and $avery_mansion and !["away","work","date","return"].includes($avery_mansion.schedule || "away")>>
+	<<goto "Mansion Bedroom Masturbate Caught">>
+
+/* Otherwise, normal wrap-up */
+<<else>>
+	You clean yourself up and try to look innocent.
+	<br><br>
+	<<set $avery_mansion.masturbate.active to false>>
+	<<set $avery_mansion.masturbate.timer to 0>>
+	<<unset $avery_mansion.masturbate.finish>>
+	<<link [[Back to bed|Mansion Bedroom]]>><</link>>
+	<br>
+<</if>>
+
 :: Mansion Bedroom Masturbate Caught
 <<set $location to "avery_mansion">><<set $bus to "avery_bedroom">><<set $avery_passage to $passage>><<set $outside to 0>>
 <<effects>>
